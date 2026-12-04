@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marcos Souza · Currículo & Portfólio</title>
+  <meta name="description" content="Currículo e portfólio de Marcos Souza — história, formação, certificações, projetos, metas e stacks (AWS, C#, AI)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ================= CAPA (nada é sobreposto aqui) ================= -->
+  <header class="cover" id="cover">
+    <div class="cover__inner">
+      <div class="avatar" id="avatar">
+        <!-- Coloque sua foto em assets/profile.jpg -->
+        <img src="assets/profile.jpg" alt="Foto de perfil de Marcos Souza"
+             onerror="this.remove(); document.getElementById('avatar').classList.add('avatar--fallback')" />
+        <span class="avatar__initials" aria-hidden="true">MS</span>
+      </div>
+
+      <div class="identity">
+        <h1 class="identity__name">Marcos Souza</h1>
+        <p class="identity__role">
+          <span>Desenvolvedor de Software</span>
+          <span class="identity__sep" aria-hidden="true">/</span>
+          <span class="identity__company">Sua Empresa</span>
+        </p>
+      </div>
+
+      <nav class="cover__links" aria-label="Links">
+        <a id="link-github" href="https://github.com/MacQueenDev" target="_blank" rel="noopener">GitHub</a>
+        <a id="link-email" href="mailto:seuemail@exemplo.com">E-mail</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- A linha -->
+  <div class="divider" role="presentation"></div>
+
+  <!-- ================= QUADRO DE SEÇÕES ================= -->
+  <main class="board" id="board">
+    <div class="grid">
+
+      <article class="card" id="card-historia" data-section="historia" tabindex="0" role="button" aria-label="Abrir: Minha história">
+        <span class="card__index">01</span>
+        <h2 class="card__title">Minha história</h2>
+        <p class="card__teaser">De onde eu vim e como cheguei até aqui.</p>
+        <span class="card__open" aria-hidden="true">↗</span>
+        <template class="card__content">
+          <p class="lead">Escreva aqui a sua trajetória — como começou na tecnologia, os momentos que marcaram sua carreira e o que te move hoje.</p>
+          <p>Este espaço é livre: pode ser um texto corrido, uma linha do tempo ou pequenos capítulos.</p>
+        </template>
+      </article>
+
+      <article class="card" id="card-formacao" data-section="formacao" tabindex="0" role="button" aria-label="Abrir: Formação e certificação">
+        <span class="card__index">02</span>
+        <h2 class="card__title">Formação &amp; certificação</h2>
+        <p class="card__teaser">Graduação, cursos e certificações.</p>
+        <span class="card__open" aria-hidden="true">↗</span>
+        <template class="card__content">
+          <ul class="timeline">
+            <li><strong>Graduação</strong><span>Curso · Instituição · Ano</span></li>
+            <li><strong>Certificação AWS</strong><span>Nome da certificação · Ano</span></li>
+            <li><strong>Certificação Microsoft</strong><span>Nome da certificação · Ano</span></li>
+          </ul>
+        </template>
+      </article>
+
+      <article class="card card--stack" id="card-stacks" data-section="stacks" tabindex="0" role="button" aria-label="Abrir: Stacks">
+        <span class="card__index">05</span>
+        <h2 class="card__title">Stacks</h2>
+        <div class="stack-reel" aria-hidden="true">
+          <div class="stack-reel__track" id="stack-track"></div>
+        </div>
+        <template class="card__content">
+          <p class="lead">Tecnologias com as quais eu trabalho no dia a dia.</p>
+          <div class="stack-grid" id="stack-grid"></div>
+        </template>
+      </article>
+
+      <article class="card" id="card-metas" data-section="metas" tabindex="0" role="button" aria-label="Abrir: Minhas metas do ano">
+        <span class="card__index">03</span>
+        <h2 class="card__title">Minhas metas do ano!</h2>
+        <p class="card__teaser">O que quero conquistar em 2027.</p>
+        <span class="card__open" aria-hidden="true">↗</span>
+        <template class="card__content">
+          <ul class="goals">
+            <li><input type="checkbox" id="goal-1" disabled /><label for="goal-1">Meta 1 — ex.: tirar uma nova certificação</label></li>
+            <li><input type="checkbox" id="goal-2" disabled /><label for="goal-2">Meta 2 — ex.: publicar um projeto open source</label></li>
+            <li><input type="checkbox" id="goal-3" disabled /><label for="goal-3">Meta 3 — ex.: aprofundar em AI aplicada</label></li>
+          </ul>
+        </template>
+      </article>
+
+      <article class="card" id="card-projetos" data-section="projetos" tabindex="0" role="button" aria-label="Abrir: O que eu fiz e sei fazer">
+        <span class="card__index">04</span>
+        <h2 class="card__title">O que eu fiz / sei fazer</h2>
+        <p class="card__teaser">Projetos, entregas e habilidades.</p>
+        <span class="card__open" aria-hidden="true">↗</span>
+        <template class="card__content">
+          <div class="projects">
+            <section><h3>Projeto A</h3><p>Descrição curta do problema, da solução e do resultado.</p></section>
+            <section><h3>Projeto B</h3><p>Descrição curta do problema, da solução e do resultado.</p></section>
+            <section><h3>Projeto C</h3><p>Descrição curta do problema, da solução e do resultado.</p></section>
+          </div>
+        </template>
+      </article>
+
+    </div>
+
+    <!-- Painel que expande e cobre apenas a área abaixo da linha -->
+    <section class="panel" id="panel" aria-hidden="true" aria-labelledby="panel-title">
+      <div class="panel__head">
+        <span class="panel__index" id="panel-index"></span>
+        <h2 class="panel__title" id="panel-title"></h2>
+        <button class="panel__close" id="panel-close" type="button" aria-label="Fechar seção">
+          <span>Fechar</span> <kbd>Esc</kbd>
+        </button>
+      </div>
+      <div class="panel__body" id="panel-body"></div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,475 @@
+/* =========================================================
+   Design tokens
+   ========================================================= */
+:root {
+  /* Neutros quentes da capa → tinta profunda no rodapé */
+  --stone-50:  hsl(36 20% 95%);
+  --stone-100: hsl(34 16% 91%);
+  --stone-200: hsl(32 12% 84%);
+  --stone-400: hsl(30 8% 58%);
+  --ink-700:   hsl(220 14% 24%);
+  --ink-800:   hsl(222 16% 17%);
+  --ink-900:   hsl(224 20% 11%);
+  --accent:    hsl(24 70% 52%);   /* laranja queimado discreto */
+
+  --text:       hsl(222 18% 14%);
+  --text-soft:  hsl(222 8% 40%);
+
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --gap: clamp(14px, 1.6vw, 22px);
+  --pad: clamp(18px, 3vw, 44px);
+
+  --cover-h: clamp(150px, 24vh, 230px);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+
+  --card-bg: hsl(36 30% 98% / .72);
+  --card-border: hsl(0 0% 100% / .6);
+  --card-shadow:
+    0 1px 0 hsl(0 0% 100% / .7) inset,
+    0 1px 2px hsl(222 30% 10% / .06),
+    0 12px 32px -12px hsl(222 30% 10% / .22);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--stone-100);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;           /* desktop: uma tela só */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================================
+   Capa
+   ========================================================= */
+.cover {
+  position: relative;
+  z-index: 3;                 /* nada sobrepõe a capa */
+  height: var(--cover-h);
+  flex: none;
+  background:
+    radial-gradient(120% 140% at 0% 0%, hsl(36 30% 98%) 0%, transparent 55%),
+    var(--stone-100);
+}
+
+/* textura sutil de papel */
+.cover::after,
+.board::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.cover__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 32px);
+  padding: 0 var(--pad);
+}
+
+.avatar {
+  position: relative;
+  flex: none;
+  width: clamp(84px, 11vh, 120px);
+  aspect-ratio: 1;
+  border-radius: 26px;
+  overflow: hidden;
+  background: linear-gradient(145deg, var(--ink-700), var(--ink-900));
+  box-shadow:
+    0 0 0 4px var(--stone-50),
+    0 14px 30px -10px hsl(222 30% 10% / .45);
+  transition: transform .5s var(--ease);
+}
+.avatar:hover { transform: rotate(-3deg) scale(1.03); }
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar__initials {
+  display: none;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+  color: var(--stone-50);
+}
+.avatar--fallback .avatar__initials { display: grid; }
+
+.identity__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 5.2vw, 4.2rem);
+  line-height: .95;
+  letter-spacing: -0.035em;
+  color: var(--ink-900);
+}
+.identity__role {
+  margin: .55em 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5em;
+  font-weight: 600;
+  font-size: clamp(.9rem, 1.3vw, 1.08rem);
+  color: var(--text-soft);
+  letter-spacing: .01em;
+}
+.identity__sep { color: var(--stone-400); }
+.identity__company { color: var(--accent); }
+
+.cover__links {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+.cover__links a {
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  padding: .55em 1em;
+  border-radius: 999px;
+  background: hsl(0 0% 100% / .55);
+  box-shadow: 0 0 0 1px hsl(222 20% 20% / .08);
+  transition: background .25s, transform .25s var(--ease);
+}
+.cover__links a:hover { background: #fff; transform: translateY(-2px); }
+
+/* =========================================================
+   A linha
+   ========================================================= */
+.divider {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  height: 1px;
+  margin: 0 var(--pad);
+  background: linear-gradient(90deg, transparent, hsl(222 20% 20% / .35) 12%, hsl(222 20% 20% / .35) 88%, transparent);
+}
+
+/* =========================================================
+   Quadro — o gradiente começa na linha e vai até o fim da tela
+   ========================================================= */
+.board {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg,
+    var(--stone-100) 0%,
+    var(--stone-200) 22%,
+    hsl(30 6% 62%) 52%,
+    var(--ink-700) 82%,
+    var(--ink-900) 100%);
+}
+
+.grid {
+  position: relative;
+  height: 100%;
+  padding: var(--pad);
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: 1.15fr 1fr .62fr;
+  grid-template-rows: 1fr 1fr;
+  grid-template-areas:
+    "historia formacao stacks"
+    "metas    projetos stacks";
+}
+#card-historia { grid-area: historia; }
+#card-formacao { grid-area: formacao; }
+#card-metas    { grid-area: metas; }
+#card-projetos { grid-area: projetos; }
+#card-stacks   { grid-area: stacks; }
+
+/* =========================================================
+   Cards
+   ========================================================= */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(18px, 2vw, 28px);
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  cursor: pointer;
+  overflow: hidden;
+  outline: none;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: rise .8s var(--ease) forwards;
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease), background .3s;
+}
+.card:nth-child(1) { animation-delay: .05s; }
+.card:nth-child(2) { animation-delay: .12s; }
+.card:nth-child(3) { animation-delay: .19s; }
+.card:nth-child(4) { animation-delay: .26s; }
+.card:nth-child(5) { animation-delay: .33s; }
+
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-4px);
+  background: hsl(36 30% 99% / .86);
+  box-shadow:
+    0 1px 0 hsl(0 0% 100% / .8) inset,
+    0 2px 4px hsl(222 30% 10% / .06),
+    0 24px 48px -16px hsl(222 30% 10% / .35);
+}
+.card:focus-visible { box-shadow: 0 0 0 3px hsl(222 20% 20% / .35), var(--card-shadow); }
+
+.card__index {
+  position: absolute;
+  top: clamp(16px, 1.8vw, 24px);
+  left: clamp(18px, 2vw, 28px);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  color: var(--stone-400);
+}
+.card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.card__teaser {
+  margin: .45em 0 0;
+  color: var(--text-soft);
+  font-size: .92rem;
+}
+.card__open {
+  position: absolute;
+  top: clamp(12px, 1.4vw, 18px);
+  right: clamp(12px, 1.4vw, 18px);
+  width: 38px; height: 38px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--ink-900);
+  color: var(--stone-50);
+  font-size: 1rem;
+  transform: scale(.85);
+  opacity: .0;
+  transition: transform .4s var(--ease), opacity .3s;
+}
+.card:hover .card__open,
+.card:focus-visible .card__open { opacity: 1; transform: scale(1) rotate(0); }
+
+/* =========================================================
+   Stacks — pilha passando
+   ========================================================= */
+.card--stack { justify-content: flex-start; padding-top: clamp(44px, 4vw, 56px); }
+.card--stack .card__title { margin-bottom: 14px; }
+
+.stack-reel {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+          mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+}
+.stack-reel__track {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: reel var(--reel-duration, 12s) linear infinite;
+}
+.card--stack:hover .stack-reel__track { animation-play-state: paused; }
+
+@keyframes reel {
+  from { transform: translateY(0); }
+  to   { transform: translateY(calc(-50% - 6px)); }
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: 0 1px 2px hsl(222 30% 10% / .06), 0 6px 16px -8px hsl(222 30% 10% / .2);
+}
+.chip__logo {
+  flex: none;
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border-radius: 12px;
+  background: var(--stone-50);
+}
+.chip__logo img, .chip__logo svg { width: 26px; height: 26px; display: block; }
+.chip__name { font-weight: 700; font-size: .95rem; line-height: 1.15; }
+.chip__desc { font-size: .78rem; color: var(--text-soft); }
+
+/* =========================================================
+   Painel expandido — cobre apenas o quadro (abaixo da linha)
+   ========================================================= */
+.panel {
+  position: absolute;
+  z-index: 2;
+  top: 0; left: 0;
+  width: 0; height: 0;
+  visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: hsl(36 30% 98% / .96);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 40px 80px -30px hsl(222 40% 8% / .55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  overflow: hidden;
+}
+.panel.is-animating {
+  transition:
+    top .6s var(--ease), left .6s var(--ease),
+    width .6s var(--ease), height .6s var(--ease),
+    border-radius .6s var(--ease);
+}
+.panel.is-open { visibility: visible; }
+
+.panel__head,
+.panel__body {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .35s, transform .45s var(--ease);
+}
+.panel.is-expanded .panel__head,
+.panel.is-expanded .panel__body { opacity: 1; transform: none; }
+.panel.is-expanded .panel__body { transition-delay: .08s; }
+
+.panel__head {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: clamp(22px, 3vw, 40px) clamp(22px, 4vw, 56px) 0;
+}
+.panel__index { font-size: .8rem; font-weight: 700; letter-spacing: .14em; color: var(--stone-400); }
+.panel__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+.panel__close {
+  margin-left: auto;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: .6em .7em .6em 1.1em;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink-900);
+  color: var(--stone-50);
+  font: 600 .88rem var(--font-body);
+  cursor: pointer;
+  transition: transform .3s var(--ease), background .2s;
+}
+.panel__close:hover { transform: translateY(-2px); background: var(--ink-700); }
+.panel__close kbd {
+  font: 600 .7rem var(--font-body);
+  padding: .25em .5em;
+  border-radius: 6px;
+  background: hsl(0 0% 100% / .14);
+}
+
+.panel__body {
+  flex: 1;
+  overflow: auto;
+  padding: clamp(18px, 2.4vw, 32px) clamp(22px, 4vw, 56px) clamp(28px, 4vw, 56px);
+  max-width: 1100px;
+  line-height: 1.7;
+  font-size: 1.02rem;
+}
+.panel__body .lead { font-size: 1.2rem; color: var(--text); font-weight: 500; max-width: 60ch; }
+.panel__body p { color: var(--text-soft); max-width: 68ch; }
+
+/* conteúdos internos */
+.timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--stone-200); }
+.timeline li { position: relative; padding: 0 0 22px 24px; display: flex; flex-direction: column; }
+.timeline li::before {
+  content: ""; position: absolute; left: -7px; top: .5em;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--ink-900); box-shadow: 0 0 0 4px var(--stone-50);
+}
+.timeline strong { font-weight: 700; }
+.timeline span { color: var(--text-soft); font-size: .95rem; }
+
+.goals { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; max-width: 640px; }
+.goals li {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 18px; border-radius: var(--radius-md);
+  background: #fff; box-shadow: 0 1px 2px hsl(222 30% 10% / .06);
+}
+.goals input { width: 20px; height: 20px; accent-color: var(--ink-900); }
+
+.projects { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.projects section {
+  padding: 22px; border-radius: var(--radius-md);
+  background: #fff; box-shadow: 0 1px 2px hsl(222 30% 10% / .06), 0 10px 24px -14px hsl(222 30% 10% / .25);
+}
+.projects h3 { margin: 0 0 6px; font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
+.projects p { margin: 0; font-size: .95rem; }
+
+.stack-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+
+/* =========================================================
+   Responsivo
+   ========================================================= */
+@media (max-width: 900px) {
+  body { overflow: auto; }
+  body.panel-locked { overflow: hidden; }
+
+  .cover { height: auto; }
+  .cover__inner { padding-top: 28px; padding-bottom: 24px; flex-wrap: wrap; }
+  .cover__links { margin-left: 0; width: 100%; }
+
+  .board { overflow: visible; min-height: calc(100vh - var(--cover-h)); }
+  .grid {
+    height: auto;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "historia historia"
+      "formacao formacao"
+      "metas    metas"
+      "projetos projetos"
+      "stacks   stacks";
+  }
+  .card { min-height: 150px; }
+  .card--stack { min-height: 300px; }
+  .card__open { opacity: 1; transform: scale(1); }
+
+  /* no mobile o painel fica fixo logo abaixo da linha */
+  .panel { position: fixed; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001s !important; transition-duration: .001s !important; }
+}
