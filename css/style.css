@@ -184,7 +184,7 @@ body {
   padding: var(--pad);
   display: grid;
   gap: var(--gap);
-  grid-template-columns: 1.15fr 1fr .62fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: 1fr 1fr;
   grid-template-areas:
     "historia formacao stacks"
@@ -440,34 +440,12 @@ body {
 .stack-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 
 /* =========================================================
-   Responsivo
+   Sempre na horizontal — em telas estreitas, rola de lado
+   em vez de empilhar as seções
    ========================================================= */
-@media (max-width: 900px) {
+html { min-width: 1024px; min-height: 600px; }
+@media (max-width: 1024px), (max-height: 600px) {
   body { overflow: auto; }
-  body.panel-locked { overflow: hidden; }
-
-  .cover { height: auto; }
-  .cover__inner { padding-top: 28px; padding-bottom: 24px; flex-wrap: wrap; }
-  .cover__links { margin-left: 0; width: 100%; }
-
-  .board { overflow: visible; min-height: calc(100vh - var(--cover-h)); }
-  .grid {
-    height: auto;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto;
-    grid-template-areas:
-      "historia historia"
-      "formacao formacao"
-      "metas    metas"
-      "projetos projetos"
-      "stacks   stacks";
-  }
-  .card { min-height: 150px; }
-  .card--stack { min-height: 300px; }
-  .card__open { opacity: 1; transform: scale(1); }
-
-  /* no mobile o painel fica fixo logo abaixo da linha */
-  .panel { position: fixed; }
 }
 
 @media (prefers-reduced-motion: reduce) {
