@@ -24,15 +24,15 @@
       <div class="identity">
         <h1 class="identity__name">Marcos Souza</h1>
         <p class="identity__role">
-          <span>Desenvolvedor de Software</span>
+          <span>Back-End Development Intern · Business Transformation</span>
           <span class="identity__sep" aria-hidden="true">/</span>
-          <span class="identity__company">Sua Empresa</span>
+          <span class="identity__company">NSK</span>
         </p>
       </div>
 
       <nav class="cover__links" aria-label="Links">
+        <a id="link-linkedin" href="https://www.linkedin.com/in/marcos-souza-309a272b5/" target="_blank" rel="noopener">LinkedIn</a>
         <a id="link-github" href="https://github.com/MacQueenDev" target="_blank" rel="noopener">GitHub</a>
-        <a id="link-email" href="mailto:seuemail@exemplo.com">E-mail</a>
       </nav>
     </div>
   </header>
@@ -47,24 +47,39 @@
       <article class="card" id="card-historia" data-section="historia" tabindex="0" role="button" aria-label="Abrir: Minha história">
         <span class="card__index">01</span>
         <h2 class="card__title">Minha história</h2>
-        <p class="card__teaser">De onde eu vim e como cheguei até aqui.</p>
+        <p class="card__teaser">Ciências da Computação · NSK · Cloud, AI &amp; DevOps.</p>
         <span class="card__open" aria-hidden="true">↗</span>
         <template class="card__content">
-          <p class="lead">Escreva aqui a sua trajetória — como começou na tecnologia, os momentos que marcaram sua carreira e o que te move hoje.</p>
-          <p>Este espaço é livre: pode ser um texto corrido, uma linha do tempo ou pequenos capítulos.</p>
+          <p class="lead">Sou estudante de Ciências da Computação (5.º semestre) no Centro Universitário Braz Cubas, motivado pela interseção entre engenharia de software, arquitetura na nuvem e inovação industrial.</p>
+          <p>Como estagiário de Back-End e Transformação Digital na <strong>NSK</strong> (São Paulo, Brasil), atuo conectando operações tradicionais à tecnologia moderna — otimizando fluxos de trabalho através de automação, C# (.NET) e soluções escaláveis na nuvem.</p>
+          <p>Minha trajetória técnica é focada em sistemas resilientes, integração de IA generativa (Amazon Bedrock) e práticas modernas de DevOps com Azure DevOps (pipelines de CI/CD, Pull Requests e Git Flow) e AWS (API Gateway, Cognito, CloudFormation/SAM, Lambda, SQS, S3, RDS e CloudFront).</p>
+          <p>Antes da área de tecnologia, trabalhei em tempo integral na <strong>Tamany Ibrasil visual.brand</strong> (2023–2024), onde desenvolvi disciplina operacional e vivência com processos de qualidade (ISO 9001).</p>
         </template>
       </article>
 
       <article class="card" id="card-formacao" data-section="formacao" tabindex="0" role="button" aria-label="Abrir: Formação e certificação">
         <span class="card__index">02</span>
         <h2 class="card__title">Formação &amp; certificação</h2>
-        <p class="card__teaser">Graduação, cursos e certificações.</p>
+        <p class="card__teaser">Computer Science · 2x AWS Certified · Inglês.</p>
         <span class="card__open" aria-hidden="true">↗</span>
         <template class="card__content">
           <ul class="timeline">
-            <li><strong>Graduação</strong><span>Curso · Instituição · Ano</span></li>
-            <li><strong>Certificação AWS</strong><span>Nome da certificação · Ano</span></li>
-            <li><strong>Certificação Microsoft</strong><span>Nome da certificação · Ano</span></li>
+            <li>
+              <strong>Bacharelado em Ciências da Computação (Computer Science)</strong>
+              <span>Centro Universitário Braz Cubas · jun. de 2024 – ago. de 2028 (5.º semestre)</span>
+            </li>
+            <li>
+              <strong>AWS Certified Cloud Practitioner</strong>
+              <span>Amazon Web Services (AWS) · Emitido em nov. de 2026 · Expira em nov. de 2029 · Credencial: 0645fd0551904feb9e1a5f6af24fe181</span>
+            </li>
+            <li>
+              <strong>AWS Certified AI Practitioner</strong>
+              <span>Amazon Web Services (AWS) · Emitido em set. de 2026 · Expira em set. de 2029 · Credencial: 23754f467d714ecfbcfee46a4c3a352e</span>
+            </li>
+            <li>
+              <strong>Idiomas</strong>
+              <span>Português (Nativo) · Inglês (Nível intermediário)</span>
+            </li>
           </ul>
         </template>
       </article>
@@ -76,7 +91,7 @@
           <div class="stack-reel__track" id="stack-track"></div>
         </div>
         <template class="card__content">
-          <p class="lead">Tecnologias com as quais eu trabalho no dia a dia.</p>
+          <p class="lead">Principais tecnologias e ferramentas que utilizo no dia a dia.</p>
           <div class="stack-grid" id="stack-grid"></div>
         </template>
       </article>
@@ -84,13 +99,14 @@
       <article class="card" id="card-metas" data-section="metas" tabindex="0" role="button" aria-label="Abrir: Minhas metas do ano">
         <span class="card__index">03</span>
         <h2 class="card__title">Minhas metas do ano!</h2>
-        <p class="card__teaser">O que quero conquistar em 2027.</p>
+        <p class="card__teaser">Conquistas de 2026 e próximos passos.</p>
         <span class="card__open" aria-hidden="true">↗</span>
         <template class="card__content">
           <ul class="goals">
-            <li><input type="checkbox" id="goal-1" disabled /><label for="goal-1">Meta 1 — ex.: tirar uma nova certificação</label></li>
-            <li><input type="checkbox" id="goal-2" disabled /><label for="goal-2">Meta 2 — ex.: publicar um projeto open source</label></li>
-            <li><input type="checkbox" id="goal-3" disabled /><label for="goal-3">Meta 3 — ex.: aprofundar em AI aplicada</label></li>
+            <li><input type="checkbox" id="goal-1" checked disabled /><label for="goal-1">Conquistar estágio em tecnologia — Back-End Development Intern na NSK (fev. 2026)</label></li>
+            <li><input type="checkbox" id="goal-2" checked disabled /><label for="goal-2">Conquistar certificação AWS Certified AI Practitioner (set. 2026)</label></li>
+            <li><input type="checkbox" id="goal-3" checked disabled /><label for="goal-3">Conquistar certificação AWS Certified Cloud Practitioner (nov. 2026)</label></li>
+            <li><input type="checkbox" id="goal-4" disabled /><label for="goal-4">Aprofundar arquitetura serverless, IA generativa (Amazon Bedrock) e CI/CD em 2027</label></li>
           </ul>
         </template>
       </article>
@@ -98,13 +114,27 @@
       <article class="card" id="card-projetos" data-section="projetos" tabindex="0" role="button" aria-label="Abrir: O que eu fiz e sei fazer">
         <span class="card__index">04</span>
         <h2 class="card__title">O que eu fiz / sei fazer</h2>
-        <p class="card__teaser">Projetos, entregas e habilidades.</p>
+        <p class="card__teaser">Experiência na NSK, arquitetura AWS, .NET e DevOps.</p>
         <span class="card__open" aria-hidden="true">↗</span>
         <template class="card__content">
+          <p class="lead"><strong>NSK</strong> — Back-End Development Intern · Business Transformation (fev. de 2026 – o momento · Híbrido)</p>
           <div class="projects">
-            <section><h3>Projeto A</h3><p>Descrição curta do problema, da solução e do resultado.</p></section>
-            <section><h3>Projeto B</h3><p>Descrição curta do problema, da solução e do resultado.</p></section>
-            <section><h3>Projeto C</h3><p>Descrição curta do problema, da solução e do resultado.</p></section>
+            <section>
+              <h3>Otimização em C# (.NET)</h3>
+              <p>Refatoração do motor de equivalência de peças para eliminar produtos cartesianos ineficientes via code parsing, normalização de dados e deduplicação de alta performance.</p>
+            </section>
+            <section>
+              <h3>IaC na AWS (CloudFormation / SAM)</h3>
+              <p>Ambientes multi-ambiente com Lambda, SQS, S3, CloudFront e integração com VPC, API Gateway e Cognito.</p>
+            </section>
+            <section>
+              <h3>Modelagem Relacional (PostgreSQL)</h3>
+              <p>PostgreSQL no AWS RDS: criação de schemas, DDL/DML, tabelas, chaves, relacionamentos e cargas de dados.</p>
+            </section>
+            <section>
+              <h3>CI/CD &amp; IA Generativa</h3>
+              <p>Pipelines multi-ambiente no Azure DevOps, governança com Git Flow e integração de Foundation Models via Amazon Bedrock.</p>
+            </section>
           </div>
         </template>
       </article>

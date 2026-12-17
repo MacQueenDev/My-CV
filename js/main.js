@@ -4,7 +4,7 @@
 const STACKS = [
   {
     name: "AWS",
-    desc: "Cloud · Serverless · Infra",
+    desc: "CloudFormation · SAM · Lambda · Bedrock",
     logo: `<svg viewBox="0 0 32 24" aria-hidden="true">
              <text x="16" y="13" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="12" fill="#232f3e">aws</text>
              <path d="M5 16.5c6.5 4 15.5 4 22 0" stroke="#ff9900" stroke-width="2" fill="none" stroke-linecap="round"/>
@@ -21,10 +21,36 @@ const STACKS = [
   },
   {
     name: "AI",
-    desc: "LLMs · Agentes · Automação",
+    desc: "Bedrock · LLMs · Claude Code",
     logo: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
              <path d="M12 2.5c.4 4.6 2.9 7.1 7.5 7.5-4.6.4-7.1 2.9-7.5 7.5-.4-4.6-2.9-7.1-7.5-7.5 4.6-.4 7.1-2.9 7.5-7.5Z" fill="#1d2230"/>
              <path d="M19 15.5c.2 2 1.2 3 3 3.2-1.8.2-2.8 1.2-3 3.3-.2-2.1-1.2-3.1-3-3.3 1.8-.2 2.8-1.2 3-3.2Z" fill="#d9772f"/>
+           </svg>`,
+  },
+  {
+    name: "PostgreSQL",
+    desc: "AWS RDS · DDL/DML · Schemas",
+    logo: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+             <ellipse cx="12" cy="6.5" rx="7" ry="3" fill="#336791"/>
+             <path d="M5 6.5v11c0 1.66 3.13 3 7 3s7-1.34 7-3v-11" stroke="#336791" stroke-width="2" fill="#336791" fill-opacity=".15"/>
+             <path d="M5 12c0 1.66 3.13 3 7 3s7-1.34 7-3" stroke="#336791" stroke-width="1.6"/>
+           </svg>`,
+  },
+  {
+    name: "Azure DevOps",
+    desc: "CI/CD · Git Flow · Pull Requests",
+    logo: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+             <path d="M21 5.5v13l-4.5 3-7.5-2.7v2.7L4 15.5V7l5-3.5L16.5 6 21 5.5Z" fill="#0078d4"/>
+             <path d="M9 9.5v6l6.5 2V7.5L9 9.5Z" fill="#fff" fill-opacity=".9"/>
+           </svg>`,
+  },
+  {
+    name: "Java",
+    desc: "POO · Back-end · APIs",
+    logo: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+             <path d="M6 12h9a3 3 0 0 1 0 6H9a3 3 0 0 1-3-3v-3Z" fill="#e76f00"/>
+             <path d="M15 13h2a2 2 0 0 1 0 4h-2" stroke="#e76f00" stroke-width="1.8"/>
+             <path d="M9 9c1-1.5-.5-2.5.5-4M13 9c1-1.5-.5-2.5.5-4" stroke="#5382a1" stroke-width="1.6" stroke-linecap="round"/>
            </svg>`,
   },
 ];
