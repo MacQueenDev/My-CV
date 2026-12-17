@@ -33,6 +33,12 @@
       <nav class="cover__links" aria-label="Links">
         <a id="link-linkedin" href="https://www.linkedin.com/in/marcos-souza-309a272b5/" target="_blank" rel="noopener">LinkedIn</a>
         <a id="link-github" href="https://github.com/MacQueenDev" target="_blank" rel="noopener">GitHub</a>
+        <button type="button" id="copy-email" class="copy-btn" aria-label="Copiar e-mail">E-mail</button>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Alternar tema escuro">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
         <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Mudar idioma para inglês">EN</button>
       </nav>
     </div>
@@ -47,52 +53,24 @@
 
       <article class="card" id="card-historia" data-section="historia" tabindex="0" role="button" aria-label="Abrir: Minha história">
         <span class="card__index">01</span>
+        <div class="card__meta">
+          <span class="card__tag">São Paulo, BR</span>
+          <span class="card__tag card__tag--accent">NSK · 5º sem. CC</span>
+        </div>
         <h2 class="card__title">Minha história</h2>
         <p class="card__teaser">Como entrei na tecnologia, Cloud, Back-End &amp; AI.</p>
         <span class="card__open" aria-hidden="true">↗</span>
-        <template class="card__content">
-          <p class="lead">Sou estudante de Ciências da Computação (5.º semestre) no Centro Universitário Braz Cubas, movido pela interseção entre engenharia de software, arquitetura na nuvem e Inteligência Artificial (AI).</p>
-          <p>Minha entrada no mundo da tecnologia começou a partir da vivência prática com processos operacionais e comunicação visual na <strong>Tamany Ibrasil visual.brand</strong> (2023–2024). O contato diário com fluxos de produção e normas de qualidade (ISO 9001) despertou minha curiosidade para resolver gargalos com lógica e automação — o que me levou a iniciar a graduação em Ciências da Computação em 2024 e mergulhar em programação.</p>
-          <p>Desde então, venho construindo uma base sólida em Back-End, Cloud e AI. Hoje atuo como estagiário de Back-End e Transformação Digital na <strong>NSK</strong> (São Paulo, Brasil), conectando operações industriais tradicionais à tecnologia moderna com C# (.NET), AWS e soluções de IA generativa.</p>
-          <p>No dia a dia, foco em sistemas resilientes, integração de agentes e modelos de IA (Amazon Bedrock, MCP, Claude Code) e práticas modernas de DevOps com Azure DevOps (CI/CD e Git Flow) e AWS (API Gateway, Cognito, CloudFormation/SAM, Lambda, SQS, S3, RDS e CloudFront).</p>
-        </template>
       </article>
 
       <article class="card" id="card-formacao" data-section="formacao" tabindex="0" role="button" aria-label="Abrir: Formação e certificação">
         <span class="card__index">02</span>
+        <div class="card__meta">
+          <span class="card__tag card__tag--accent">AWS Cloud Practitioner</span>
+          <span class="card__tag card__tag--accent">AWS AI Practitioner</span>
+        </div>
         <h2 class="card__title">Formação &amp; certificação</h2>
         <p class="card__teaser">Computer Science · 2x AWS Certified.</p>
         <span class="card__open" aria-hidden="true">↗</span>
-        <template class="card__content">
-          <ul class="timeline">
-            <li>
-              <strong>Bacharelado em Ciências da Computação (Computer Science)</strong>
-              <span>Centro Universitário Braz Cubas · jun. de 2024 – ago. de 2028 (5.º semestre)</span>
-            </li>
-            <li>
-              <div class="timeline__row">
-                <span class="timeline__logo" aria-hidden="true">
-                  <svg viewBox="0 0 32 24"><text x="16" y="13" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="12" fill="#232f3e">aws</text><path d="M5 16.5c6.5 4 15.5 4 22 0" stroke="#ff9900" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M24.5 14.8l2.9 1.4-1.6 2.8" stroke="#ff9900" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-                <div class="timeline__meta">
-                  <strong>AWS Certified Cloud Practitioner</strong>
-                  <span>Amazon Web Services (AWS) · Emitido em nov. de 2026 · Expira em nov. de 2029 · Credencial: 0645fd0551904feb9e1a5f6af24fe181</span>
-                </div>
-              </div>
-            </li>
-            <li>
-              <div class="timeline__row">
-                <span class="timeline__logo" aria-hidden="true">
-                  <svg viewBox="0 0 32 24"><text x="16" y="13" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="12" fill="#232f3e">aws</text><path d="M5 16.5c6.5 4 15.5 4 22 0" stroke="#ff9900" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M24.5 14.8l2.9 1.4-1.6 2.8" stroke="#ff9900" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-                <div class="timeline__meta">
-                  <strong>AWS Certified AI Practitioner</strong>
-                  <span>Amazon Web Services (AWS) · Emitido em set. de 2026 · Expira em set. de 2029 · Credencial: 23754f467d714ecfbcfee46a4c3a352e</span>
-                </div>
-              </div>
-            </li>
-          </ul>
-        </template>
       </article>
 
       <article class="card card--stack" id="card-stacks" data-section="stacks" tabindex="0" role="button" aria-label="Abrir: Stacks">
@@ -101,57 +79,32 @@
         <div class="stack-reel" aria-hidden="true">
           <div class="stack-reel__track" id="stack-track"></div>
         </div>
-        <template class="card__content">
-          <p class="lead">Principais tecnologias e ferramentas que utilizo no dia a dia.</p>
-          <div class="stack-grid" id="stack-grid"></div>
-        </template>
       </article>
 
       <article class="card" id="card-metas" data-section="metas" tabindex="0" role="button" aria-label="Abrir: Minhas metas do ano">
         <span class="card__index">03</span>
+        <div class="card__meta">
+          <div class="card__progress">
+            <span class="card__bar"><span class="card__bar-fill"></span></span>
+            <span class="card__progress-label">3 / 4</span>
+          </div>
+        </div>
         <h2 class="card__title">Minhas metas do ano!</h2>
         <p class="card__teaser">Conquistas de 2026 e próximos passos.</p>
         <span class="card__open" aria-hidden="true">↗</span>
-        <template class="card__content">
-          <ul class="goals">
-            <li><input type="checkbox" id="goal-1" checked disabled /><label for="goal-1">Conquistar estágio em tecnologia — Back-End Development Intern na NSK (fev. 2026)</label></li>
-            <li><input type="checkbox" id="goal-2" checked disabled /><label for="goal-2">Conquistar certificação AWS Certified AI Practitioner (set. 2026)</label></li>
-            <li><input type="checkbox" id="goal-3" checked disabled /><label for="goal-3">Conquistar certificação AWS Certified Cloud Practitioner (nov. 2026)</label></li>
-            <li><input type="checkbox" id="goal-4" disabled /><label for="goal-4">Aprofundar arquitetura serverless, IA generativa (Amazon Bedrock) e CI/CD em 2027</label></li>
-          </ul>
-        </template>
       </article>
 
       <article class="card" id="card-projetos" data-section="projetos" tabindex="0" role="button" aria-label="Abrir: O que eu fiz e sei fazer">
         <span class="card__index">04</span>
+        <div class="card__meta">
+          <span class="card__tag">C# / .NET</span>
+          <span class="card__tag">AWS IaC</span>
+          <span class="card__tag">PostgreSQL</span>
+          <span class="card__tag">GenAI</span>
+        </div>
         <h2 class="card__title">O que eu fiz / sei fazer</h2>
         <p class="card__teaser">Experiência na NSK, AWS, .NET, CI/CD e IA Generativa.</p>
         <span class="card__open" aria-hidden="true">↗</span>
-        <template class="card__content">
-          <p class="lead"><strong>NSK</strong> — Back-End Development Intern · Business Transformation (fev. de 2026 – o momento · Híbrido)</p>
-          <div class="projects">
-            <section>
-              <h3>Otimização em C# (.NET)</h3>
-              <p>Refatoração do motor de equivalência de peças para eliminar produtos cartesianos ineficientes via code parsing, normalização de dados e deduplicação de alta performance.</p>
-            </section>
-            <section>
-              <h3>IaC na AWS (CloudFormation / SAM)</h3>
-              <p>Ambientes multi-ambiente com Lambda, SQS, S3, CloudFront e integração com VPC, API Gateway e Cognito.</p>
-            </section>
-            <section>
-              <h3>Modelagem Relacional (PostgreSQL)</h3>
-              <p>PostgreSQL no AWS RDS: criação de schemas, DDL/DML, tabelas, chaves, relacionamentos e cargas de dados.</p>
-            </section>
-            <section>
-              <h3>CI/CD &amp; DevOps (Azure DevOps)</h3>
-              <p>Pipelines multi-ambiente no Azure DevOps, automação de builds e deploys, revisão por Pull Requests, políticas de ramificação e governança com Git Flow.</p>
-            </section>
-            <section>
-              <h3>IA Generativa (FMs, RAG &amp; Fine-tuning)</h3>
-              <p>Integração de Foundational Models (FMs) via Amazon Bedrock, arquiteturas RAG (Retrieval-Augmented Generation) para consultas em base de conhecimento própria e estratégias de Fine-tuning para adaptar modelos a domínios específicos.</p>
-            </section>
-          </div>
-        </template>
       </article>
 
     </div>
@@ -168,6 +121,8 @@
       <div class="panel__body" id="panel-body"></div>
     </section>
   </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/main.js"></script>
 </body>

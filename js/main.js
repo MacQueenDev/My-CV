@@ -45,9 +45,15 @@ const STACKS = [
       en: "MCP · Agents · Automation",
     },
     logo: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-             <circle cx="12" cy="12" r="9.5" fill="#151924"/>
-             <path d="M7.5 16.5L12 6.5l4.5 10" stroke="#f5f3ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-             <path d="M8.8 13.5c2-1.2 4.4-1.2 6.4 0" stroke="#d9772f" stroke-width="2" stroke-linecap="round"/>
+             <defs>
+               <linearGradient id="ag-google" x1="3" y1="20" x2="21" y2="4" gradientUnits="userSpaceOnUse">
+                 <stop offset="0%" stop-color="#4285F4"/>
+                 <stop offset="38%" stop-color="#34A853"/>
+                 <stop offset="70%" stop-color="#FBBC05"/>
+                 <stop offset="100%" stop-color="#EA4335"/>
+               </linearGradient>
+             </defs>
+             <path d="M5.2 19.6c-1.1.7-2.2-.3-1.6-1.5C6.1 13 8.4 6.4 10.6 4.4c1-.9 2.2-.9 3.1.1 2.1 2.2 4.3 8.6 6.7 13.6.6 1.2-.5 2.2-1.6 1.5-2.6-1.7-4.5-3.9-6.8-3.9s-4.2 2.2-6.8 3.9Z" fill="url(#ag-google)"/>
            </svg>`,
   },
   {
@@ -98,6 +104,7 @@ const I18N = {
     closeAria: "Fechar seção",
     toggleText: "EN",
     toggleAria: "Mudar idioma para inglês",
+    emailCopied: "E-mail copiado: marcos.eredin123@gmail.com",
     sections: {
       historia: {
         title: "Minha história",
@@ -125,6 +132,7 @@ const I18N = {
                 <div class="timeline__meta">
                   <strong>AWS Certified Cloud Practitioner</strong>
                   <span>Amazon Web Services (AWS) · Emitido em nov. de 2026 · Expira em nov. de 2029 · Credencial: 0645fd0551904feb9e1a5f6af24fe181</span>
+                  <a class="verify-link" href="https://aws.amazon.com/verification" target="_blank" rel="noopener">Verificar credencial na AWS ↗</a>
                 </div>
               </div>
             </li>
@@ -134,6 +142,7 @@ const I18N = {
                 <div class="timeline__meta">
                   <strong>AWS Certified AI Practitioner</strong>
                   <span>Amazon Web Services (AWS) · Emitido em set. de 2026 · Expira em set. de 2029 · Credencial: 23754f467d714ecfbcfee46a4c3a352e</span>
+                  <a class="verify-link" href="https://aws.amazon.com/verification" target="_blank" rel="noopener">Verificar credencial na AWS ↗</a>
                 </div>
               </div>
             </li>
@@ -178,7 +187,8 @@ const I18N = {
               <h3>IA Generativa (FMs, RAG &amp; Fine-tuning)</h3>
               <p>Integração de Foundational Models (FMs) via Amazon Bedrock, arquiteturas RAG (Retrieval-Augmented Generation) para consultas em base de conhecimento própria e estratégias de Fine-tuning para adaptar modelos a domínios específicos.</p>
             </section>
-          </div>`,
+          </div>
+          <a class="github-cta" href="https://github.com/MacQueenDev" target="_blank" rel="noopener">Ver repositórios no GitHub ↗</a>`,
       },
       stacks: {
         title: "Stacks",
@@ -197,6 +207,7 @@ const I18N = {
     closeAria: "Close section",
     toggleText: "PT",
     toggleAria: "Switch language to Portuguese",
+    emailCopied: "Email copied: marcos.eredin123@gmail.com",
     sections: {
       historia: {
         title: "My Story",
@@ -224,6 +235,7 @@ const I18N = {
                 <div class="timeline__meta">
                   <strong>AWS Certified Cloud Practitioner</strong>
                   <span>Amazon Web Services (AWS) · Issued Nov 2026 · Expires Nov 2029 · Credential: 0645fd0551904feb9e1a5f6af24fe181</span>
+                  <a class="verify-link" href="https://aws.amazon.com/verification" target="_blank" rel="noopener">Verify credential on AWS ↗</a>
                 </div>
               </div>
             </li>
@@ -233,6 +245,7 @@ const I18N = {
                 <div class="timeline__meta">
                   <strong>AWS Certified AI Practitioner</strong>
                   <span>Amazon Web Services (AWS) · Issued Sep 2026 · Expires Sep 2029 · Credential: 23754f467d714ecfbcfee46a4c3a352e</span>
+                  <a class="verify-link" href="https://aws.amazon.com/verification" target="_blank" rel="noopener">Verify credential on AWS ↗</a>
                 </div>
               </div>
             </li>
@@ -277,7 +290,8 @@ const I18N = {
               <h3>Generative AI (FMs, RAG &amp; Fine-tuning)</h3>
               <p>Integrating Foundational Models (FMs) via Amazon Bedrock, building RAG (Retrieval-Augmented Generation) workflows over proprietary knowledge bases, and applying Fine-tuning strategies to adapt models to domain-specific tasks.</p>
             </section>
-          </div>`,
+          </div>
+          <a class="github-cta" href="https://github.com/MacQueenDev" target="_blank" rel="noopener">View repositories on GitHub ↗</a>`,
       },
       stacks: {
         title: "Stacks",
@@ -433,6 +447,11 @@ document.querySelectorAll(".card").forEach((card) => {
   card.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSection(card); }
   });
+  card.addEventListener("mousemove", (e) => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    card.style.setProperty("--my", `${e.clientY - r.top}px`);
+  });
 });
 
 closeBtn.addEventListener("click", closeSection);
@@ -443,3 +462,55 @@ window.addEventListener("resize", () => {
   panel.classList.remove("is-animating");
   applyRect(targetRect());
 });
+
+/* =========================================================
+   Copiar e-mail + Toast
+   ========================================================= */
+const EMAIL = "marcos.eredin123@gmail.com";
+const copyEmailBtn = document.getElementById("copy-email");
+const toast = document.getElementById("toast");
+let toastTimer = null;
+
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add("is-visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2400);
+}
+
+copyEmailBtn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(EMAIL);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = EMAIL;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+  }
+  showToast(I18N[currentLang].emailCopied);
+});
+
+/* =========================================================
+   Tema Claro / Escuro
+   ========================================================= */
+const themeToggle = document.getElementById("theme-toggle");
+const themeIcon = document.getElementById("theme-icon");
+const MOON_PATH = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+const SUN_PATH = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+
+function applyTheme(dark) {
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  themeIcon.innerHTML = dark ? SUN_PATH : MOON_PATH;
+  try { localStorage.setItem("cv-theme", dark ? "dark" : "light"); } catch {}
+}
+
+try {
+  if (localStorage.getItem("cv-theme") === "dark") applyTheme(true);
+} catch {}
+
+themeToggle.addEventListener("click", () => {
+  applyTheme(document.documentElement.dataset.theme !== "dark");
+});
+
