@@ -135,20 +135,35 @@ body {
 .cover__links {
   margin-left: auto;
   display: flex;
+  align-items: center;
   gap: 8px;
 }
-.cover__links a {
+.cover__links a,
+.lang-toggle {
+  font-family: var(--font-body);
   font-size: .85rem;
   font-weight: 600;
   color: var(--text);
   text-decoration: none;
   padding: .55em 1em;
+  border: 0;
   border-radius: 999px;
   background: hsl(0 0% 100% / .55);
   box-shadow: 0 0 0 1px hsl(222 20% 20% / .08);
+  cursor: pointer;
   transition: background .25s, transform .25s var(--ease);
 }
-.cover__links a:hover { background: #fff; transform: translateY(-2px); }
+.cover__links a:hover,
+.lang-toggle:hover { background: #fff; transform: translateY(-2px); }
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--ink-900);
+  color: var(--stone-50);
+  box-shadow: none;
+}
+.lang-toggle:hover { background: var(--ink-700); }
 
 /* =========================================================
    A linha
@@ -420,6 +435,23 @@ body {
 }
 .timeline strong { font-weight: 700; }
 .timeline span { color: var(--text-soft); font-size: .95rem; }
+.timeline__row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.timeline__logo {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 2px hsl(222 30% 10% / .08), 0 6px 14px -8px hsl(222 30% 10% / .2);
+}
+.timeline__logo svg { width: 30px; height: 22px; display: block; }
+.timeline__meta { display: flex; flex-direction: column; }
 
 .goals { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; max-width: 640px; }
 .goals li {
